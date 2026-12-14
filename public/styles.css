@@ -15,7 +15,7 @@ body {
 .title {
   font-size: 24px;
   font-weight: bold;
-  color: #e2007a;
+  color: #b0005f;
   margin-left: 8px;
 }
 .container {
@@ -34,6 +34,12 @@ body {
   font-weight: bold;
   margin-bottom: 12px;
 }
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
 input,
 select {
   display: block;
@@ -41,13 +47,21 @@ select {
   box-sizing: border-box;
   margin-bottom: 8px;
   padding: 6px;
-  border: 1px solid #eee;
-  color: #bbb;
+  border: 1px solid #767676;
+  color: #333;
+}
+:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 2px;
 }
 .btn {
-  background: #ff8ac4;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #b0005f;
   color: #fff;
   padding: 8px;
+  font: inherit;
   text-align: center;
   cursor: pointer;
 }
@@ -56,10 +70,10 @@ select {
   padding: 8px 0;
 }
 .booking .when {
-  color: #ccc;
+  color: #595959;
   font-size: 12px;
 }
 #message {
-  color: #f99;
+  color: #a4001c;
   margin-top: 8px;
 }
