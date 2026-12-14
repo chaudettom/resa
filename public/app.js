@@ -1,12 +1,21 @@
+function el(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  Object.assign(node, props);
+  node.append(...children);
+  return node;
+}
+
 async function loadRooms() {
   const res = await fetch("/api/rooms");
   const rooms = await res.json();
-  document.getElementById("room").innerHTML = rooms
-    .map(
-      (r) =>
-        `<option value="${r.id}">${r.name} (${r.capacity} places)</option>`,
-    )
-    .join("");
+  document.getElementById("room").replaceChildren(
+    ...rooms.map((r) =>
+      el("option", {
+        value: r.id,
+        textContent: `${r.name} (${r.capacity} places)`,
+      }),
+    ),
+  );
 }
 
 function formatDate(value) {
@@ -14,15 +23,17 @@ function formatDate(value) {
 }
 
 function render(bookings) {
-  document.getElementById("bookings").innerHTML = bookings
-    .map(
-      (b) => `
-      <div class="booking">
-        <div><b>${b.room}</b> — ${b.title}</div>
-        <div class="when">${formatDate(b.start_at)} → ${formatDate(b.end_at)}</div>
-      </div>`,
-    )
-    .join("");
+  document.getElementById("bookings").replaceChildren(
+    ...bookings.map((b) =>
+      el("div", { className: "booking" }, [
+        el("div", {}, [el("b", { textContent: b.room }), ` — ${b.title}`]),
+        el("div", {
+          className: "when",
+          textContent: `${formatDate(b.start_at)} → ${formatDate(b.end_at)}`,
+        }),
+      ]),
+    ),
+  );
 }
 
 async function loadBookings() {
@@ -32,7 +43,7 @@ async function loadBookings() {
 
 async function search() {
   const q = document.getElementById("q").value;
-  const res = await fetch("/api/bookings/search?q=" + q);
+  const res = await fetch("/api/bookings/search?q=" + encodeURIComponent(q));
   render(await res.json());
 }
 
@@ -49,7 +60,7 @@ async function book() {
     body: JSON.stringify(body),
   });
   const data = await res.json();
-  document.getElementById("message").innerHTML = res.ok
+  document.getElementById("message").textContent = res.ok
     ? "Réservation enregistrée"
     : data.error;
   loadBookings();
