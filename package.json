@@ -14,7 +14,8 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "secretlint": "secretlint"
   },
   "dependencies": {
     "cors": "2.8.5",
@@ -27,14 +28,19 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^10.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "secretlint": "^14.1.0"
   },
   "lint-staged": {
+    "*": [
+      "secretlint"
+    ],
     "*.{js,mjs}": [
       "eslint --fix",
       "prettier --write"
