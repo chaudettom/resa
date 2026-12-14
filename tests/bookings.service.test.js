@@ -1,6 +1,8 @@
 jest.mock("../src/repositories/bookings.repository");
+jest.mock("../src/repositories/rooms.repository");
 
 const repository = require("../src/repositories/bookings.repository");
+const roomsRepository = require("../src/repositories/rooms.repository");
 const {
   checkRules,
   createBooking,
@@ -85,6 +87,10 @@ describe("chevauchements", () => {
 });
 
 describe("createBooking", () => {
+  beforeEach(() => {
+    roomsRepository.findById.mockResolvedValue({ id: 2, name: "F205" });
+  });
+
   test("n'insère pas une réservation en conflit", async () => {
     repository.findByRoom.mockResolvedValue(existing);
     await expect(
