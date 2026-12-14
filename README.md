@@ -40,7 +40,7 @@ npm run dev
 - **Messages de commit** au format [Conventional Commits](https://www.conventionalcommits.org/fr/) : `type: description` (`feat`, `fix`, `docs`, `chore`, `refactor`, `test`…).
 - **Une pull request par ticket**, avec `Closes #n` dans la description, relue et approuvée par au moins un·e coéquipier·e.
 - **Fusion en squash merge** uniquement ; personne ne pousse directement sur `main`.
-- **Hooks Git** : installés automatiquement par `npm install` (script `prepare` → Husky). Ils refusent les messages de commit non conformes.
+- **Hooks Git** : installés automatiquement par `npm install` (script `prepare` → Husky). Ils refusent les messages de commit non conformes (`commit-msg`), lintent et formatent les fichiers indexés (`pre-commit`) et bloquent les secrets avec secretlint (`pre-commit`).
 
 ## Équipe
 
