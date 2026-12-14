@@ -1,31 +1,38 @@
 <!doctype html>
-<html>
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <title>Résa</title>
+    <title>Résa — réservation des salles</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="header">
-      <img src="logo.svg" />
+    <header class="header">
+      <img src="logo.svg" alt="Logo Résa" />
       <span class="title">Résa</span>
-    </div>
-    <div class="container">
-      <div class="panel">
-        <div class="panel-title">Nouvelle réservation</div>
-        <select id="room"></select>
-        <input id="title" placeholder="Objet" />
-        <input id="start" type="datetime-local" />
-        <input id="end" type="datetime-local" />
-        <div class="btn">Réserver</div>
-        <div id="message"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">Réservations</div>
-        <input id="q" placeholder="Rechercher..." />
+    </header>
+    <main class="container">
+      <section class="panel" aria-labelledby="new-title">
+        <h2 class="panel-title" id="new-title">Nouvelle réservation</h2>
+        <form id="booking-form">
+          <label for="room">Salle</label>
+          <select id="room" required></select>
+          <label for="title">Objet</label>
+          <input id="title" required />
+          <label for="start">Début</label>
+          <input id="start" type="datetime-local" required />
+          <label for="end">Fin</label>
+          <input id="end" type="datetime-local" required />
+          <button type="submit" class="btn">Réserver</button>
+        </form>
+        <div id="message" role="status" aria-live="polite"></div>
+      </section>
+      <section class="panel" aria-labelledby="list-title">
+        <h2 class="panel-title" id="list-title">Réservations</h2>
+        <label for="q">Rechercher une réservation</label>
+        <input id="q" type="search" />
         <div id="bookings"></div>
-      </div>
-    </div>
+      </section>
+    </main>
     <script src="app.js"></script>
   </body>
 </html>

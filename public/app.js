@@ -66,7 +66,10 @@ async function book() {
   loadBookings();
 }
 
-document.querySelector(".btn").addEventListener("click", book);
+document.getElementById("booking-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  book();
+});
 document.getElementById("q").addEventListener("keyup", search);
 
 loadRooms();
