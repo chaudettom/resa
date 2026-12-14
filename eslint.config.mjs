@@ -8,7 +8,10 @@ export default [
   js.configs.recommended,
   {
     files: ["src/**/*.js", "**/*.config.js", "tests/**/*.js"],
-    languageOptions: { sourceType: "commonjs", globals: globals.node },
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: { ...globals.node, ...globals.jest },
+    },
   },
   {
     files: ["public/**/*.js"],
