@@ -1,5 +1,6 @@
 const _ = require("lodash");
 const repository = require("../repositories/bookings.repository");
+const roomsRepository = require("../repositories/rooms.repository");
 
 const OPENING_HOUR = 8;
 const CLOSING_HOUR = 18;
@@ -9,6 +10,13 @@ class BookingRuleError extends Error {
   constructor(message) {
     super(message);
     this.code = "BOOKING_RULE";
+  }
+}
+
+class BookingInputError extends Error {
+  constructor(message) {
+    super(message);
+    this.code = "BOOKING_INPUT";
   }
 }
 
@@ -22,6 +30,29 @@ function minutesOfDay(date) {
 
 function overlaps(a, b) {
   return a.start < b.end && a.end > b.start;
+}
+
+function validateInput(input) {
+  const { roomId, title, start, end } = input || {};
+  if (!Number.isInteger(Number(roomId)) || Number(roomId) <= 0) {
+    throw new BookingInputError("La salle est obligatoire");
+  }
+  if (typeof title !== "string" || title.trim() === "") {
+    throw new BookingInputError("Le titre est obligatoire");
+  }
+  const startDate = toDate(start);
+  const endDate = toDate(end);
+  if (
+    !start ||
+    !end ||
+    Number.isNaN(startDate.getTime()) ||
+    Number.isNaN(endDate.getTime())
+  ) {
+    throw new BookingInputError("Les dates de début et de fin sont invalides");
+  }
+  if (endDate <= startDate) {
+    throw new BookingInputError("La fin doit être après le début");
+  }
 }
 
 function checkRules(booking, existing) {
@@ -58,9 +89,14 @@ async function searchBookings(q) {
 }
 
 async function createBooking(input) {
+  validateInput(input);
+  const room = await roomsRepository.findById(Number(input.roomId));
+  if (!room) {
+    throw new BookingInputError("Cette salle n'existe pas");
+  }
   const existing = await repository.findByRoom(input.roomId);
   checkRules(input, existing);
-  return repository.insert(input);
+  return repository.insert({ ...input, title: input.title.trim() });
 }
 
 module.exports = {
@@ -68,5 +104,7 @@ module.exports = {
   searchBookings,
   createBooking,
   checkRules,
+  validateInput,
   BookingRuleError,
+  BookingInputError,
 };
